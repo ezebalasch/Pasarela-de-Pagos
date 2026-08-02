@@ -9,12 +9,24 @@ const {
   MP_PUBLIC_KEY,
   APP_BASE_URL,
   MP_NOTIFICATION_URL,
+  MP_STATEMENT_DESCRIPTOR = 'GRUPOBALDER',
 } = process.env;
 
 function resolveNotificationUrl() {
   if (MP_NOTIFICATION_URL) return MP_NOTIFICATION_URL;
   if (!APP_BASE_URL) return null;
   return `${APP_BASE_URL.replace(/\/$/, '')}${APP_BASE_PATH}/webhooks/mercadopago`;
+}
+
+/** Descriptor en el resumen de tarjeta (MP suele limitar a ~13 caracteres). */
+function resolveStatementDescriptor() {
+  const raw = String(MP_STATEMENT_DESCRIPTOR || 'GRUPOBALDER')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-zA-Z0-9 ]/g, '')
+    .trim()
+    .toUpperCase();
+  return (raw || 'GRUPOBALDER').slice(0, 13);
 }
 
 const client = new MercadoPagoConfig({
@@ -65,6 +77,7 @@ export async function processPayment(req, res) {
       transaction_amount: amount,
       token: formData.token,
       description: plan.description,
+      statement_descriptor: resolveStatementDescriptor(),
       external_reference: externalReference,
       installments: Number(formData.installments) || 1,
       payment_method_id: formData.payment_method_id,
