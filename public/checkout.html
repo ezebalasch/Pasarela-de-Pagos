@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Checkout — Grupo Balder</title>
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --mp-blue: #009ee3;
+    --mp-blue-dark: #007eb5;
+    --mp-blue-soft: #e8f7fc;
+    --mp-blue-line: #b3e5f6;
+    --ink: #1a1a1a;
+    --ink-soft: #6b7280;
+    --line: #e6e9ec;
+    --paper: #f5f7fa;
+    --white: #ffffff;
+    --ok: #00a650;
+    --err: #cc331f;
+    --pending: #f73;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Manrope, sans-serif;
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(0, 158, 227, 0.14), transparent 55%),
+      linear-gradient(180deg, #eef6fb 0%, var(--paper) 45%, #e9eef3 100%);
+  }
+
+  .shell {
+    width: min(520px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 36px 0 56px;
+  }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: var(--mp-blue);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  .back:hover { color: var(--mp-blue-dark); }
+
+  .brand-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .brand {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0b1c2c;
+  }
+
+  .brand span { color: var(--mp-blue); }
+
+  .secure {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .summary {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 24px rgba(15, 40, 60, 0.05);
+  }
+
+  .summary h1 {
+    margin: 0 0 2px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.55rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .summary .domain {
+    margin: 0 0 14px;
+    color: var(--mp-blue);
+    font-weight: 700;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+
+  .row strong {
+    color: var(--ink);
+    font-size: 1.2rem;
+  }
+
+  .row.total {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .strike { text-decoration: line-through; }
+  .save { color: var(--ok); font-weight: 700; }
+
+  .pay-box {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 8px 12px 18px;
+    box-shadow: 0 10px 28px rgba(0, 158, 227, 0.08);
+  }
+
+  .pay-label {
+    margin: 8px 8px 4px;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  #status-message {
+    margin: 10px 8px 0;
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    display: none;
+  }
+
+  #status-message.show { display: block; }
+  #status-message.ok { background: #e8f8ef; color: var(--ok); }
+  #status-message.err { background: #fdeceb; color: var(--err); }
+  #status-message.pending { background: #fff4e8; color: #c26a16; }
+
+  .footer-note {
+    margin-top: 16px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .footer-note strong { color: var(--mp-blue); }
+
+  .error-page {
+    text-align: center;
+    padding: 48px 16px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .error-page .back { margin-bottom: 0; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <a class="back" href="/renovacion/grupobalder/">← Volver a planes</a>
+
+    <div class="brand-row">
+      <p class="brand">Grupo <span>Balder</span></p>
+      <span class="secure">Checkout seguro</span>
+    </div>
+
+    <section class="summary" id="summary" hidden>
+      <h1 id="plan-label">Plan</h1>
+      <p class="domain" id="domain-label"></p>
+      <div class="row"><span>Período</span><span id="plan-years"></span></div>
+      <div class="row" id="list-row" hidden><span>Precio de lista</span><span class="strike" id="list-price"></span></div>
+      <div class="row" id="save-row" hidden><span>Descuento</span><span class="save" id="save-amount"></span></div>
+      <div class="row total"><span>Total a pagar</span><strong id="final-price"></strong></div>
+    </section>
+
+    <section class="pay-box" id="pay-box" hidden>
+      <p class="pay-label">Pago con Mercado Pago</p>
+      <div id="paymentBrick_container"></div>
+      <div id="status-message"></div>
+    </section>
+
+    <p class="footer-note" id="footer-note" hidden>
+      Procesado de forma segura por <strong>Mercado Pago</strong>
+    </p>
+
+    <div class="error-page" id="boot-error" hidden>
+      <p>No se pudo cargar el plan seleccionado.</p>
+      <a class="back" href="/renovacion/grupobalder/">Volver a elegir un plan</a>
+    </div>
+  </main>
+
+  <script>
+    const APP_BASE = '/renovacion/grupobalder';
+    const params = new URLSearchParams(window.location.search);
+    const planId = params.get('plan');
+    const statusEl = document.getElementById('status-message');
+
+    const money = (value, currency = 'ARS') =>
+      new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
+
+    function showStatus(text, kind) {
+      statusEl.textContent = text;
+      statusEl.className = 'show ' + kind;
+    }
+
+    async function init() {
+      if (!planId) {
+        document.getElementById('boot-error').hidden = false;
+        return;
+      }
+
+      const res = await fetch(`${APP_BASE}/config?plan=${encodeURIComponent(planId)}`);
+      const data = await res.json();
+
+      if (!res.ok || !data.plan || !data.publicKey) {
+        document.getElementById('boot-error').hidden = false;
+        return;
+      }
+
+      const { plan, product, publicKey } = data;
+      document.getElementById('summary').hidden = false;
+      document.getElementById('pay-box').hidden = false;
+      document.getElementById('footer-note').hidden = false;
+      document.getElementById('plan-label').textContent = plan.label;
+      document.getElementById('domain-label').textContent = product.domainLabel || product.domain;
+      document.getElementById('plan-years').textContent =
+        `${plan.years} ${plan.years === 1 ? 'año' : 'años'}`;
+      document.getElementById('final-price').textContent = money(plan.finalPrice, plan.currency);
+
+      if (plan.discountPercent > 0) {
+        document.getElementById('list-row').hidden = false;
+        document.getElementById('save-row').hidden = false;
+        document.getElementById('list-price').textContent = money(plan.listPrice, plan.currency);
+        document.getElementById('save-amount').textContent =
+          `−${plan.discountPercent}% (${money(plan.savings, plan.currency)})`;
+      }
+
+      const mp = new MercadoPago(publicKey, { locale: 'es-AR' });
+      const bricksBuilder = mp.bricks();
+
+      await bricksBuilder.create('payment', 'paymentBrick_container', {
+        initialization: { amount: plan.finalPrice },
+        customization: {
+          paymentMethods: {
+            creditCard: 'all',
+            debitCard: 'all',
+          },
+          visual: {
+            style: {
+              theme: 'default',
+              customVariables: {
+                formBackgroundColor: '#ffffff',
+                baseColor: '#009ee3',
+              },
+            },
+          },
+        },
+        callbacks: {
+          onReady: () => {},
+          onSubmit: ({ formData }) => {
+            return new Promise((resolve, reject) => {
+              fetch(`${APP_BASE}/process_payment`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ ...formData, plan_id: plan.id }),
+              })
+                .then((r) => r.json().then((data) => ({ ok: r.ok, data })))
+                .then(({ ok, data }) => {
+                  if (!ok) {
+                    showStatus(data.detail || data.error || 'No se pudo procesar el pago.', 'err');
+                    reject();
+                    return;
+                  }
+                  if (data.status === 'approved') {
+                    window.location.href = `${APP_BASE}/comprobante.html?id=${encodeURIComponent(data.id)}`;
+                    resolve();
+                    return;
+                  }
+                  if (data.status === 'in_process' || data.status === 'pending') {
+                    showStatus('Tu pago está en proceso de revisión.', 'pending');
+                  } else {
+                    showStatus('El pago fue rechazado. Probá con otro medio de pago.', 'err');
+                  }
+                  resolve();
+                })
+                .catch(() => {
+                  showStatus('Ocurrió un error al procesar el pago.', 'err');
+                  reject();
+                });
+            });
+          },
+          onError: (error) => {
+            console.error(error);
+            showStatus('Ocurrió un error al procesar el pago.', 'err');
+          },
+        },
+      });
+    }
+
+    init().catch((error) => {
+      console.error(error);
+      document.getElementById('boot-error').hidden = false;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Comprobante de pago — Grupo Balder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --mp-blue: #009ee3;
+    --mp-blue-dark: #007eb5;
+    --ink: #1a1a1a;
+    --ink-soft: #6b7280;
+    --line: #e6e9ec;
+    --paper: #f5f7fa;
+    --white: #ffffff;
+    --ok: #00a650;
+    --ok-soft: #e8f8ef;
+    --ok-line: #b6e6c9;
+    --err: #cc331f;
+    --err-soft: #fdeceb;
+    --err-line: #f5c2bb;
+    --pending: #c26a16;
+    --pending-soft: #fff4e8;
+    --pending-line: #ffd2a8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Manrope, sans-serif;
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(0, 158, 227, 0.14), transparent 55%),
+      linear-gradient(180deg, #eef6fb 0%, var(--paper) 45%, #e9eef3 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+  }
+
+  .card {
+    width: min(520px, 100%);
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 28px 26px 30px;
+    box-shadow: 0 10px 28px rgba(0, 158, 227, 0.08);
+  }
+
+  .brand {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #0b1c2c;
+  }
+
+  .brand span { color: var(--mp-blue); }
+
+  .stamp {
+    display: inline-block;
+    margin: 16px 0 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--ok-soft);
+    border: 1px solid var(--ok-line);
+    color: var(--ok);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stamp.pending {
+    background: var(--pending-soft);
+    border-color: var(--pending-line);
+    color: var(--pending);
+  }
+
+  .stamp.error,
+  .stamp.rejected {
+    background: var(--err-soft);
+    border-color: var(--err-line);
+    color: var(--err);
+  }
+
+  .stamp.loading {
+    background: #eef6fb;
+    border-color: #b3e5f6;
+    color: var(--mp-blue);
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 2rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .lead {
+    margin: 0 0 20px;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  .rows {
+    display: grid;
+    gap: 12px;
+    padding: 16px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 0.95rem;
+  }
+
+  .row span { color: var(--ink-soft); }
+
+  .row strong {
+    color: var(--ink);
+    text-align: right;
+    word-break: break-all;
+  }
+
+  .actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  button, .link-btn {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .primary {
+    background: var(--mp-blue);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(0, 158, 227, 0.22);
+  }
+
+  .primary:hover { background: var(--mp-blue-dark); }
+
+  .ghost {
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--mp-blue);
+  }
+
+  .ghost:hover {
+    border-color: #b3e5f6;
+    background: #f7fcff;
+  }
+
+  .hint {
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+    display: none;
+  }
+
+  .hint.show { display: block; }
+
+  .footer-note {
+    margin: 18px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+  }
+
+  .footer-note strong { color: var(--mp-blue); }
+
+  .error { color: var(--err); }
+</style>
+</head>
+<body>
+  <article class="card" id="receipt">
+    <p class="brand">Grupo <span>Balder</span></p>
+    <div class="stamp loading" id="stamp">Cargando…</div>
+    <h1>Comprobante de pago</h1>
+    <p class="lead" id="lead">Estamos obteniendo los datos de tu operación.</p>
+
+    <div class="rows" id="rows" hidden></div>
+
+    <div class="actions">
+      <button class="primary" type="button" id="close-btn">Cerrar ventana</button>
+      <a class="ghost link-btn" href="/renovacion/grupobalder/">Volver al inicio</a>
+    </div>
+    <p class="hint" id="close-hint">Si la ventana no se cierra sola, podés cerrarla manualmente o volver al inicio.</p>
+    <p class="footer-note">Procesado de forma segura por <strong>Mercado Pago</strong></p>
+  </article>
+
+  <script>
+    const APP_BASE = '/renovacion/grupobalder';
+    const params = new URLSearchParams(window.location.search);
+    const paymentId = params.get('id');
+    const money = (value, currency = 'ARS') =>
+      new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(Number(value || 0));
+
+    function formatDate(value) {
+      if (!value) return '—';
+      return new Intl.DateTimeFormat('es-AR', {
+        dateStyle: 'medium',
+        timeStyle: 'short',
+      }).format(new Date(value));
+    }
+
+    function statusLabel(status) {
+      if (status === 'approved') return 'Pago aprobado';
+      if (status === 'in_process' || status === 'pending') return 'Pago en proceso';
+      if (status === 'rejected') return 'Pago rechazado';
+      return status || 'Sin estado';
+    }
+
+    function stampClass(status) {
+      if (status === 'approved') return 'stamp';
+      if (status === 'in_process' || status === 'pending') return 'stamp pending';
+      if (status === 'rejected') return 'stamp rejected';
+      return 'stamp error';
+    }
+
+    document.getElementById('close-btn').addEventListener('click', () => {
+      window.close();
+      setTimeout(() => {
+        document.getElementById('close-hint').classList.add('show');
+      }, 250);
+    });
+
+    async function init() {
+      const stamp = document.getElementById('stamp');
+      const lead = document.getElementById('lead');
+      const rows = document.getElementById('rows');
+
+      if (!paymentId) {
+        stamp.className = 'stamp error';
+        stamp.textContent = 'Error';
+        lead.innerHTML = '<span class="error">No se indicó el ID del pago.</span>';
+        return;
+      }
+
+      const res = await fetch(`${APP_BASE}/payments/${encodeURIComponent(paymentId)}`);
+      const data = await res.json();
+
+      if (!res.ok) {
+        stamp.className = 'stamp error';
+        stamp.textContent = 'Error';
+        lead.innerHTML = `<span class="error">${data.error || 'No se encontró el pago.'}</span>`;
+        return;
+      }
+
+      stamp.className = stampClass(data.status);
+      stamp.textContent = statusLabel(data.status);
+      lead.textContent = data.product?.title || 'Comprobante de operación';
+
+      const items = [
+        ['Dominio', data.product?.domainLabel || data.product?.domain || '—'],
+        ['Plan', data.plan?.label || data.plan_id || '—'],
+        ['Monto', money(data.transaction_amount, data.currency_id || 'ARS')],
+        ['Estado', statusLabel(data.status)],
+        ['ID Mercado Pago', data.id],
+        ['Referencia interna', data.external_reference || '—'],
+        ['Email', data.payer_email || '—'],
+        ['Fecha', formatDate(data.created_at || data.updated_at)],
+      ];
+
+      rows.hidden = false;
+      rows.innerHTML = items.map(([k, v]) =>
+        `<div class="row"><span>${k}</span><strong>${v}</strong></div>`
+      ).join('');
+    }
+
+    init().catch((error) => {
+      console.error(error);
+      const stamp = document.getElementById('stamp');
+      stamp.className = 'stamp error';
+      stamp.textContent = 'Error';
+      document.getElementById('lead').innerHTML =
+        '<span class="error">No se pudo cargar el comprobante.</span>';
+    });
+  </script>
+</body>
+</html>

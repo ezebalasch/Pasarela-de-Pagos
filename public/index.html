@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Grupo Balder — Renová tu dominio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --mp-blue: #009ee3;
+    --mp-blue-dark: #007eb5;
+    --mp-blue-soft: #e8f7fc;
+    --mp-blue-line: #b3e5f6;
+    --ink: #1a1a1a;
+    --ink-soft: #6b7280;
+    --line: #e6e9ec;
+    --paper: #f5f7fa;
+    --white: #ffffff;
+    --ok: #00a650;
+    --ok-soft: #e8f8ef;
+    --warn: #f07300;
+    --warn-soft: #fff4e8;
+    --warn-line: #ffd2a8;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: Manrope, sans-serif;
+    background:
+      radial-gradient(900px 420px at 50% -10%, rgba(0, 158, 227, 0.14), transparent 55%),
+      linear-gradient(180deg, #eef6fb 0%, var(--paper) 45%, #e9eef3 100%);
+  }
+
+  .shell {
+    position: relative;
+    width: min(720px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 40px 0 72px;
+  }
+
+  .brand {
+    text-align: center;
+    animation: rise 700ms ease both;
+  }
+
+  .brand-mark {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 7vw, 4rem);
+    letter-spacing: 0.03em;
+    line-height: 0.92;
+    text-transform: uppercase;
+    color: #0b1c2c;
+  }
+
+  .brand-mark span { color: var(--mp-blue); }
+
+  .brand-sub {
+    margin: 10px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .notice {
+    margin: 28px auto 0;
+    padding: 18px 20px 20px;
+    border: 1px solid var(--warn-line);
+    border-radius: 12px;
+    background: var(--warn-soft);
+    box-shadow: 0 8px 24px rgba(15, 40, 60, 0.05);
+    animation: rise 800ms 80ms ease both;
+  }
+
+  .notice-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid var(--warn-line);
+    border-radius: 999px;
+    background: var(--white);
+    color: var(--warn);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pill-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--warn);
+    box-shadow: 0 0 0 0 rgba(240, 115, 0, 0.55);
+    animation: blink 1.6s ease-out infinite;
+  }
+
+  .notice h2 {
+    margin: 0;
+    text-align: center;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.45rem, 4vw, 1.9rem);
+    letter-spacing: 0.02em;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .notice h2 a {
+    color: var(--mp-blue);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 158, 227, 0.35);
+  }
+
+  .notice h2 a:hover {
+    color: var(--mp-blue-dark);
+    border-bottom-color: var(--mp-blue-dark);
+  }
+
+  .notice p {
+    margin: 10px auto 0;
+    max-width: 34rem;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .section-label {
+    margin: 32px 0 14px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    animation: rise 700ms 120ms ease both;
+  }
+
+  form.plans {
+    display: grid;
+    gap: 12px;
+    animation: rise 750ms 160ms ease both;
+  }
+
+  .plan {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    box-shadow: 0 8px 24px rgba(15, 40, 60, 0.04);
+    cursor: pointer;
+    transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  }
+
+  .plan:hover {
+    border-color: var(--mp-blue-line);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 158, 227, 0.1);
+  }
+
+  .plan:has(input:checked) {
+    border-color: var(--mp-blue);
+    background: linear-gradient(180deg, #f7fcff 0%, var(--white) 100%);
+    box-shadow:
+      0 0 0 1px rgba(0, 158, 227, 0.2),
+      0 12px 28px rgba(0, 158, 227, 0.12);
+  }
+
+  .plan input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--mp-blue);
+  }
+
+  .plan-title {
+    margin: 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .plan-meta {
+    margin: 4px 0 0;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .pricing {
+    text-align: right;
+    min-width: 10rem;
+  }
+
+  .list-price {
+    margin: 0;
+    color: var(--ink-soft);
+    text-decoration: line-through;
+    font-size: 0.9rem;
+  }
+
+  .final-price {
+    margin: 2px 0 0;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--mp-blue);
+    letter-spacing: 0.02em;
+  }
+
+  .plan:has(input:checked) .final-price {
+    color: var(--mp-blue-dark);
+  }
+
+  .badge {
+    position: absolute;
+    top: -11px;
+    right: 16px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--mp-blue);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 18px rgba(0, 158, 227, 0.28);
+  }
+
+  .save {
+    display: inline-block;
+    margin-top: 5px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--ok-soft);
+    color: var(--ok);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .cta-wrap {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: rise 800ms 220ms ease both;
+  }
+
+  .cta {
+    appearance: none;
+    border: 0;
+    cursor: pointer;
+    padding: 14px 36px;
+    border-radius: 8px;
+    background: var(--mp-blue);
+    color: #fff;
+    font-family: "Barlow Condensed", sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 12px 24px rgba(0, 158, 227, 0.28);
+    transition: transform 160ms ease, background 160ms ease;
+  }
+
+  .cta:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .cta:hover:not(:disabled) {
+    background: var(--mp-blue-dark);
+    transform: translateY(-1px);
+  }
+
+  .cta-hint {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  .cta-hint strong { color: var(--mp-blue); }
+
+  .error {
+    margin-top: 16px;
+    text-align: center;
+    color: #cc331f;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes blink {
+    0% { box-shadow: 0 0 0 0 rgba(240, 115, 0, 0.55); }
+    70% { box-shadow: 0 0 0 10px rgba(240, 115, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(240, 115, 0, 0); }
+  }
+
+  @media (max-width: 640px) {
+    .plan {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: auto auto;
+    }
+    .pricing {
+      grid-column: 2;
+      text-align: left;
+      min-width: 0;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <h1 class="brand-mark">Grupo <span>Balder</span></h1>
+    </header>
+
+    <section class="notice" aria-live="polite">
+      <div class="notice-top">
+        <span class="pill"><span class="pill-dot" aria-hidden="true"></span> Aviso de vencimiento</span>
+        <span class="pill" id="days-pill">Calculando días…</span>
+      </div>
+      <h2 id="notice-title">
+        Tu dominio
+        <a id="domain-link" href="https://grupobalder.com/" target="_blank" rel="noopener">grupobalder.com</a>
+        <span id="notice-expiry-text">vence en los próximos … días</span>
+      </h2>
+      <p id="notice-body">
+        Aboná un plan ahora para evitar interrupciones en tu sitio web, correo y servicios asociados.
+        Elegí la cobertura que mejor se adapte a tu empresa.
+      </p>
+    </section>
+
+    <p class="section-label">Seleccioná un plan de renovación</p>
+
+    <form class="plans" id="plans-form">
+      <p class="error" id="load-error" hidden>No se pudieron cargar los planes.</p>
+    </form>
+
+    <div class="cta-wrap">
+      <button class="cta" type="submit" form="plans-form" id="continue-btn" disabled>Continuar al pago</button>
+      <p class="cta-hint">Pago seguro con <strong>Mercado Pago</strong></p>
+    </div>
+  </main>
+
+  <script>
+    const APP_BASE = '/renovacion/grupobalder';
+    const money = (value, currency = 'ARS') =>
+      new Intl.NumberFormat('es-AR', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value);
+
+    const form = document.getElementById('plans-form');
+    const continueBtn = document.getElementById('continue-btn');
+    const loadError = document.getElementById('load-error');
+
+    function renderPlans(plans, currency) {
+      const frag = document.createDocumentFragment();
+
+      plans.forEach((plan, index) => {
+        const label = document.createElement('label');
+        label.className = 'plan';
+        label.htmlFor = `plan-${plan.id}`;
+
+        if (plan.discountPercent > 0) {
+          const badge = document.createElement('span');
+          badge.className = 'badge';
+          badge.textContent = `−${plan.discountPercent}%`;
+          label.appendChild(badge);
+        }
+
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'plan';
+        input.id = `plan-${plan.id}`;
+        input.value = plan.id;
+        if (index === 0) input.checked = true;
+
+        const info = document.createElement('div');
+        info.innerHTML = `
+          <p class="plan-title">${plan.label}</p>
+          <p class="plan-meta">${plan.years} ${plan.years === 1 ? 'año' : 'años'} de cobertura sin interrupciones</p>
+        `;
+
+        const pricing = document.createElement('div');
+        pricing.className = 'pricing';
+        if (plan.discountPercent > 0) {
+          pricing.innerHTML = `
+            <p class="list-price">${money(plan.listPrice, currency)}</p>
+            <p class="final-price">${money(plan.finalPrice, currency)}</p>
+            <span class="save">Ahorrás ${money(plan.savings, currency)}</span>
+          `;
+        } else {
+          pricing.innerHTML = `<p class="final-price">${money(plan.finalPrice, currency)}</p>`;
+        }
+
+        label.append(input, info, pricing);
+        frag.appendChild(label);
+      });
+
+      form.prepend(frag);
+      continueBtn.disabled = false;
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const selected = form.querySelector('input[name="plan"]:checked');
+      if (!selected) return;
+      window.location.href = `${APP_BASE}/checkout.html?plan=${encodeURIComponent(selected.value)}`;
+    });
+
+    function daysUntil(expiresAt) {
+      if (!expiresAt || !/^\d{4}-\d{2}-\d{2}$/.test(expiresAt)) return NaN;
+      const [y, m, d] = expiresAt.split('-').map(Number);
+      const end = new Date(y, m - 1, d);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      return Math.round((end.getTime() - today.getTime()) / (1000 * 60 * 60 * 24));
+    }
+
+    function formatExpiryLabel(expiresAt) {
+      if (!expiresAt || !/^\d{4}-\d{2}-\d{2}$/.test(expiresAt)) return expiresAt || '';
+      const [y, m, d] = expiresAt.split('-').map(Number);
+      return new Intl.DateTimeFormat('es-AR', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      }).format(new Date(y, m - 1, d));
+    }
+
+    function renderExpiryNotice(product = {}) {
+      const expiresAt = product.expiresAt || '2026-08-16';
+      const days = Number.isFinite(Number(product.daysRemaining))
+        ? Number(product.daysRemaining)
+        : daysUntil(expiresAt);
+      const label = product.expiresAtLabel || formatExpiryLabel(expiresAt) || expiresAt;
+      const daysPill = document.getElementById('days-pill');
+      const expiryText = document.getElementById('notice-expiry-text');
+      const body = document.getElementById('notice-body');
+
+      if (!Number.isFinite(days)) {
+        daysPill.textContent = 'Fecha no disponible';
+        expiryText.textContent = 'está por vencer';
+        return;
+      }
+
+      if (days > 1) {
+        daysPill.textContent = `Quedan ${days} días`;
+        expiryText.textContent = `vence en los próximos ${days} días`;
+        body.textContent =
+          `Vence el ${label}. Aboná un plan ahora para evitar interrupciones en tu sitio web, correo y servicios asociados. Elegí la cobertura que mejor se adapte a tu empresa.`;
+      } else if (days === 1) {
+        daysPill.textContent = 'Queda 1 día';
+        expiryText.textContent = 'vence en 1 día';
+        body.textContent =
+          `Vence el ${label}. Aboná un plan hoy para evitar interrupciones en tu sitio web, correo y servicios asociados.`;
+      } else if (days === 0) {
+        daysPill.textContent = 'Quedan 0 días';
+        expiryText.textContent = 'vence hoy (0 días restantes)';
+        body.textContent =
+          `La fecha límite es ${label}. Aboná un plan ahora para evitar interrupciones en tu sitio web, correo y servicios asociados.`;
+      } else {
+        const overdue = Math.abs(days);
+        daysPill.textContent = overdue === 1 ? 'Vencido hace 1 día' : `Vencido hace ${overdue} días`;
+        expiryText.textContent = `ya venció (hace ${overdue} ${overdue === 1 ? 'día' : 'días'})`;
+        body.textContent =
+          `El dominio venció el ${label}. Renová un plan cuanto antes para restablecer el servicio y evitar mayores interrupciones.`;
+      }
+    }
+
+    async function init() {
+      try {
+        const res = await fetch(`${APP_BASE}/config`);
+        const data = await res.json();
+        if (data.product?.domain) {
+          const link = document.getElementById('domain-link');
+          link.href = data.product.domain;
+          link.textContent = data.product.domainLabel || data.product.domain;
+        }
+        renderExpiryNotice(data.product || {});
+        renderPlans(data.plans || [], data.product?.currency || 'ARS');
+      } catch (error) {
+        console.error(error);
+        loadError.hidden = false;
+        renderExpiryNotice({});
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
